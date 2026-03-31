@@ -3,10 +3,11 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserManagementController;
 
-Route::get('/user-management', [UserManagementController::class, 'index']);
-Route::get('/detail-user/{nama}/{npm}/{jurusan}/{prodi}',[UserManagementController::class, 'viewData']);
+Route::get('/user-management', [UserManagementController::class, 'index'])->name('user-management');
 Route::get('/user-management/create', [UserManagementController::class, 'create'])->name('user-management.create');
-Route::post('/user-management/store', [UserManagementController::class, 'store'])->name('user-management.store');
+Route::post('/user-management', [UserManagementController::class, 'store'])->name('user-management.store');
+Route::put('/user-management/{id}', [UserManagementController::class, 'update'])->name('user-management.update');
+Route::delete('/user-management/{id}', [UserManagementController::class, 'destroy'])->name('user-management.destroy');
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -18,4 +19,6 @@ Route::post('/user-management/store', [UserManagementController::class, 'store']
 |
 */
 
-Route::get('/', [UserManagementController::class, 'index']);
+Route::get('/', function () {
+    return redirect()->route('user-management');
+});
